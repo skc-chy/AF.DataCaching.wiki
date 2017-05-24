@@ -28,23 +28,23 @@ Add below configuration section in `<configSections></configSections>`
 
 Add below section in config file within `<Configuration></Configuration>` tag
 
-`<AFServerSection>`
-`<Elements>`
-`<add Order="1" ServerName="localhost"/>`
-`</Elements>`
-`</AFServerSection>`
+`<AFServerSection>`                                       
+`<Elements>`                                                
+`<add Order="1" ServerName="localhost"/>`                                            
+`</Elements>`                                                      
+`</AFServerSection>`                                                  
 
-`<AFDatabaseSection>`
-`<Elements>`
-`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`
-`</Elements>`
-`</AFDatabaseSection>`
+`<AFDatabaseSection>`                                           
+`<Elements>`                                                        
+`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`                                   
+`</Elements>`                                                  
+`</AFDatabaseSection>`                                                               
 
-`<AFCachingSection>`
-`<Elements>`
-`<add ConnectionStringName="AF" SchemaName="dbo"/>`
-`</Elements>`
-`</AFCachingSection>`
+`<AFCachingSection>`                                                                   
+`<Elements>`                                                                     
+`<add ConnectionStringName="AF" SchemaName="dbo"/>`                                                        
+`</Elements>`                                                                                               
+`</AFCachingSection>`                                                                    
 
 
 If you want to move framework related Store procedures and Tables into different Schema instead of default Schema dbo, then specify the Schema name inside **AFCachingSection** section.
@@ -62,8 +62,8 @@ Go to **GetEmployeeList** method in DAL class. This method calling store procedu
 First check if data is exist in cache or not. If data exist in cache then we will retrieve data from cache and return. 
 
 
-`var parameterList= AFCache.Caching.CreateSortedList<String>();`
-`empList = AFCache.Caching.GetCache<List<DataCachingEntity>>(parameterList);`
+`var parameterList= AFCache.Caching.CreateSortedList<String>();`                                     
+`empList = AFCache.Caching.GetCache<List<DataCachingEntity>>(parameterList);`                                       
 
 
 To get cache data, we need to send Sorted list as parameter. This parameter list identify the result set in cache, where search criteria has been applied. Pass empty parameter list, in case no search criteria has applied.
@@ -80,45 +80,42 @@ If data not exist in cache then only we will call database to get data and befor
 
 To save data into Cache, we need to pass **List<DTO>** and **Parameter List**. The third parameter is optional. The third parameter specify, how long data would be in cache. default time is 15 minute.
 
-**Complete code of GetEmployeeList method**
+### Complete code of *GetEmployeeList* method
 
-`public List<DataCachingEntity> GetEmployeeList()`
-`{`
+`public List<DataCachingEntity> GetEmployeeList()`    
+`{`   
+`List<DataCachingEntity> empList;`      
+`//Get cache object`         
+`//it return default of object type`          
+`var parameterList = AFCache.Caching.CreateSortedList<String>();`             
+`empList = AFCache.Caching.GetCache<List<DataCachingEntity>>(parameterList);`                
+ 
+`//If cache is null then call database`                  
+`if (empList == default(List<DataCachingEntity>) || empList.Count == 0)`                
+`{`                                   
+`SqlDataReader reader = null;`                 
+`empList = new List<DataCachingEntity>();`                 
 
-`List<DataCachingEntity> empList;`
+`try`                         
+`{`                               
+`StoreProcedureCommand procedure = CreateProcedureCommand("dbo.GetEmployee");` 
+`reader = ExecuteCommandAndReturnDataReader(procedure);` 
 
-`//Get cache object`
-
-`//it return default of object type`
-`var parameterList = AFCache.Caching.CreateSortedList<String>();`
-`empList = AFCache.Caching.GetCache<List<DataCachingEntity>>(parameterList);`
-
-`//If cache is null then call database`
-`if (empList == default(List<DataCachingEntity>) || empList.Count == 0)`
-`{`
-`SqlDataReader reader = null;`
-`empList = new List<DataCachingEntity>();`
-
-`try`
-`{`
-`StoreProcedureCommand procedure = CreateProcedureCommand("dbo.GetEmployee");`
-`reader = ExecuteCommandAndReturnDataReader(procedure);`
-
-`while (reader.Read())`
+`while (reader.Read())`                                           
 `empList.Add(new DataCachingEntity { EmpID = new Guid(reader["EmpID"].ToString()), Name = reader["Name"].ToString(), Address = reader["Address"].ToString(), EMail = reader["EMail"].ToString(), Phone = reader["Phone"].ToString() });`
 
-`reader.Close();`
+`reader.Close();`                                      
 
-`AFCache.Caching.SaveCache<List<DataCachingEntity>>(empList, parameterList, 10);`
-`}`
-`catch (Exception ex)`
-`{`
-`reader.Close();`
-`throw ex;`
-`}`
-`}`
-`return empList;`
-`}`
+`AFCache.Caching.SaveCache<List<DataCachingEntity>>(empList, parameterList, 10);`                                  
+`}`                                                                 
+`catch (Exception ex)`                                                               
+`{`                                                                            
+`reader.Close();`                                                 
+`throw ex;`                                     
+`}`                                      
+`}`                                 
+`return empList;`                                            
+`}`                                                        
 
 
 ### Clear all Cached data
