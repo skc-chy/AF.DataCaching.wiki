@@ -49,11 +49,11 @@ Add below section in config file within `<Configuration></Configuration>` tag
 
 If you want to move framework related Store procedures and Tables into different Schema instead of default Schema dbo, then specify the Schema name inside **AFCachingSection** section.
 
-Download Database Script from *Code* tab and run these script on target database to install required tables & store procedure for AF.DataCaching.
+Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching.Script) and run these script on target database to install required tables & store procedure for AF.DataCaching.
 
 Now the application is ready to use the Component.
 
-I am using the same sample project which i was created for [url:AF.DataAccessor|https://afdataaccessor.codeplex.com/]. The project has one table name *Employee* which storing employee data collected through UI.
+I am using the same sample project which i was created for [AF.DataAccessor](https://github.com/skc-chy/AF.DataAccessor). The project has one table name *Employee* which storing employee data collected through UI.
 
 Go to **GetEmployeeList** method in DAL class. This method calling store procedure to get all employee records and return. We will introduce the Caching framework here.
 
@@ -84,9 +84,11 @@ To save data into Cache, we need to pass **List<DTO>** and **Parameter List**. T
 
 `public List<DataCachingEntity> GetEmployeeList()`
 `{`
+
 `List<DataCachingEntity> empList;`
 
 `//Get cache object`
+
 `//it return default of object type`
 `var parameterList = AFCache.Caching.CreateSortedList<String>();`
 `empList = AFCache.Caching.GetCache<List<DataCachingEntity>>(parameterList);`
