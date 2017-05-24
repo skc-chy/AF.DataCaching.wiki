@@ -4,7 +4,7 @@ AF.DataCaching is caching framework which can cache data to boost performance. E
 
 The framework work with Sql server. Required tables & store procedure could be install in same application database or could be installed in different database.
 
-To install required tables & store procedures, download script from this site.
+To install required tables & store procedures, download script from [here](https://github.com/skc-chy/AF.DataCaching.Script).
 
 ## Step by Step implementation guide of AF.DataCaching
 
