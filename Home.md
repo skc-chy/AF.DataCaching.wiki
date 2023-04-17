@@ -29,7 +29,7 @@ Right click on these two files and set below property:
 
 This package uses AF.DataAccessor nuget package to connect to sql database.Hence configure `AFDataAccessor.json` file with sql connection string. For more information on AF.DataAccessor & it's configuration check [here](https://github.com/skc-chy/AF.DataAccessor/wiki)
 
-Open file `AFDataCaching.json` and `AFConnectionStringName` and `AFSchemaName`
+Open file `AFDataCaching.json` and set section `AFConnectionStringName` and `AFSchemaName`
 
 The `AFConnectionStringName` is the connection string key defined in file `AFDataAccessor.json`. The `AFSchemaName` is the schema name where Datacaching tables & store procedures are created. By default it's `dbo'.                                                      
 
