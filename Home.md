@@ -33,7 +33,7 @@ Open the file `AFDataCaching.json` and set section `AFConnectionStringName` and 
 
 The `AFConnectionStringName` is the connection string key defined in file `AFDataAccessor.json`. The `AFSchemaName` is the schema name where Datacaching tables & store procedures are created. By default it's `dbo`.                                                      
 
-Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching/blob/master/AF.DataCaching.Sample/DBScript/SecondRun-CreateCachingTablesAndStoreProc.sql) and run these script on target database to install required tables & store procedure for AF.DataCaching.
+Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching/blob/master/AF.DataCaching.Sample/DBScript/SecondRun-CreateCachingTablesAndStoreProc.sql) and run the script on target database to install required tables & store procedure for AF.DataCaching.
 
 Now the application is ready to use the Component.
 
