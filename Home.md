@@ -35,6 +35,10 @@ The `AFConnectionStringName` is the connection string key defined in file `AFDat
 
 Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching/blob/master/AF.DataCaching.Sample/DBScript/SecondRun-CreateCachingTablesAndStoreProc.sql) and run the script on target database to install required tables & store procedure for AF.DataCaching.
 
+Add nuget package `System.Data.SqlClient 4.8.5` to the project.
+
+![](https://github.com/skc-chy/AF.Images/blob/master/AF.DataCaching/Step2.PNG)
+
 Now the application is ready to use the Component.
 
 I am using the same sample project which i was created for [AF.DataAccessor](https://github.com/skc-chy/AF.DataAccessor). The project has one table name *Employee* which storing employee data collected through UI.
