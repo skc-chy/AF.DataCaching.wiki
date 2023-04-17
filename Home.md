@@ -4,52 +4,36 @@ AF.DataCaching is caching framework which can cache data to boost performance. E
 
 The framework work with Sql server. Required tables & store procedure could be install in same application database or could be installed in different database.
 
-To install required tables & store procedures, download script from [here](https://github.com/skc-chy/AF.DataCaching.Script).
+To install required tables & store procedures, download script from [here](https://github.com/skc-chy/AF.DataCaching/tree/master/AF.DataCaching.Sample/DBScript).
 
 ## Step by Step implementation guide of AF.DataCaching
 
-Open Visual studio and create a WebForm project. 
+Open Visual studio and create a Console Application. 
 
 Go to nuget package manager console and install AF.DataCaching. This component has dependency on nuget package AF.DataAccessor & AF.UtilityServices. 
-
 
 `install-package AF.DataCaching`
 
 
-Add below configuration section in `<configSections></configSections>`
+The package add below JSON file in the project:
 
+* `AFDataCaching.json`
+* `AFDataAccessor.json`
 
-`<section name="AFServerSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Server.AFServerSection, Architecture.Foundation.DataAccessor"/>`
+Right click on these two files and set below property:
 
-`<section name="AFDatabaseSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Database.AFDatabaseSection, Architecture.Foundation.DataAccessor"/>`
+* `Build Action: Content`
+* `Copy to Output Directory : Copy always`
 
-`<section name="AFCachingSection" requirePermission="false" type="Architecture.Foundation.DataCaching.Configuration.AFCachingSection, Architecture.Foundation.DataCaching"/>`
+![](https://github.com/skc-chy/AF.Images/blob/master/AF.DataCaching/Step1.PNG)
 
+This package uses AF.DataAccessor nuget package to connect to sql database.Hence configure `AFDataAccessor.json` file with sql connection string. For more information on AF.DataAccessor & it's configuration check [here](https://github.com/skc-chy/AF.DataAccessor/wiki)
 
-Add below section in config file within `<Configuration></Configuration>` tag
+Open file `AFDataCaching.json` and `AFConnectionStringName` and `AFSchemaName`
 
-`<AFServerSection>`                                       
-`<Elements>`                                                
-`<add Order="1" ServerName="localhost"/>`                                            
-`</Elements>`                                                      
-`</AFServerSection>`                                                  
+The `AFConnectionStringName` is the connection string key defined in file `AFDataAccessor.json`. The `AFSchemaName` is the schema name where Datacaching tables & store procedures are created. By default it's `dbo'.                                                      
 
-`<AFDatabaseSection>`                                           
-`<Elements>`                                                        
-`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`                                   
-`</Elements>`                                                  
-`</AFDatabaseSection>`                                                               
-
-`<AFCachingSection>`                                                                   
-`<Elements>`                                                                     
-`<add ConnectionStringName="AF" SchemaName="dbo"/>`                                                        
-`</Elements>`                                                                                               
-`</AFCachingSection>`                                                                    
-
-
-If you want to move framework related Store procedures and Tables into different Schema instead of default Schema dbo, then specify the Schema name inside **AFCachingSection** section.
-
-Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching.Script) and run these script on target database to install required tables & store procedure for AF.DataCaching.
+Download Database Script from [here](https://github.com/skc-chy/AF.DataCaching/blob/master/AF.DataCaching.Sample/DBScript/SecondRun-CreateCachingTablesAndStoreProc.sql) and run these script on target database to install required tables & store procedure for AF.DataCaching.
 
 Now the application is ready to use the Component.
 
